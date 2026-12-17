@@ -13,7 +13,7 @@
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = {h
+    tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
@@ -57,12 +57,59 @@
       },
     };
   </script>
+  <style id="songxanh-custom-theme-fallback">
+    html {
+      --sx-paper: #F4F1EA;
+      --sx-surface: #FAF8F3;
+      --sx-ink: #171614;
+      --sx-muted: #5E5A52;
+      --sx-hairline: #D6D1C4;
+      --sx-forest: #1B4D32;
+      --sx-forest-hover: #143B26;
+      --sx-crimson: #8C2626;
+    }
+    html.dark {
+      --sx-paper: #131311;
+      --sx-surface: #1C1B18;
+      --sx-ink: #ECE9E0;
+      --sx-muted: #9C978B;
+      --sx-hairline: #2E2D28;
+      --sx-forest: #62B082;
+      --sx-forest-hover: #4E9A6E;
+      --sx-crimson: #D46A6A;
+    }
+    body, .bg-paper { background-color: var(--sx-paper); }
+    html.dark body, html.dark .dark\:bg-paper-dark { background-color: var(--sx-paper); }
+    .bg-surface { background-color: var(--sx-surface); }
+    html.dark .dark\:bg-surface-dark { background-color: var(--sx-surface); }
+    body, .text-ink { color: var(--sx-ink); }
+    html.dark body, html.dark .dark\:text-ink-dark { color: var(--sx-ink); }
+    .text-muted { color: var(--sx-muted); }
+    html.dark .dark\:text-muted-dark { color: var(--sx-muted); }
+    .border-hairline { border-color: var(--sx-hairline); }
+    html.dark .dark\:border-hairline-dark { border-color: var(--sx-hairline); }
+    .border-ink { border-color: var(--sx-ink); }
+    html.dark .dark\:border-ink-dark { border-color: var(--sx-ink); }
+    .text-forest { color: var(--sx-forest); }
+    html.dark .dark\:text-forest-dark { color: var(--sx-forest); }
+    .bg-forest { background-color: var(--sx-forest); }
+    html.dark .dark\:bg-forest-dark { background-color: var(--sx-forest); }
+    .text-crimson { color: var(--sx-crimson); }
+    html.dark .dark\:text-crimson-dark { color: var(--sx-crimson); }
+    .bg-crimson { background-color: var(--sx-crimson); }
+    .text-paper { color: var(--sx-paper); }
+    html.dark .dark\:text-paper-dark { color: var(--sx-paper); }
+    /* Backdrop for modals */
+    [id$="Modal"].fixed.inset-0 { background-color: rgba(19, 19, 17, 0.78); }
+  </style>
+
 </head>
 <body class="bg-paper text-ink dark:bg-paper-dark dark:text-ink-dark font-sans antialiased transition-colors duration-200 selection:bg-forest selection:text-paper">
 
   <!-- ==================== 1. TOP UTILITY BAR ==================== -->
   <div class="border-b border-hairline dark:border-hairline-dark bg-surface dark:bg-surface-dark">
     <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 min-h-11 py-1.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Left: Issue Metadata & Current Role Indicator -->
       <div class="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-wider text-muted dark:text-muted-dark">
         <span class="text-ink dark:text-ink-dark font-medium">SỐ 04 · 17 THG 12, 2026</span>
         <span class="hidden sm:inline text-hairline dark:text-hairline-dark">|</span>
@@ -72,6 +119,7 @@
         </span>
       </div>
 
+      <!-- Right: Theme Toggle & Admin Login/Logout -->
       <div class="flex items-center gap-3 sm:gap-4 font-mono text-[11px] uppercase tracking-wider">
         <button id="btnToggleTheme" type="button" class="inline-flex items-center gap-1.5 text-muted dark:text-muted-dark hover:text-ink dark:hover:text-ink-dark transition-colors py-1" title="Chuyển chế độ Sáng / Tối">
           <svg class="w-3.5 h-3.5 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
@@ -134,7 +182,7 @@
         </button>
         <button id="btnOpenSheets" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 border border-hairline dark:border-hairline-dark hover:border-ink dark:hover:border-ink-dark text-ink dark:text-ink-dark rounded-[2px] transition-colors">
           <span id="syncDot" class="w-1.5 h-1.5 rounded-full bg-muted/60"></span>
-          <span>Firebase 24/7</span>
+          <span>Đồng bộ Sheets</span>
         </button>
         <button id="btnOpenPinSettings" type="button" class="px-2.5 py-1 text-muted dark:text-muted-dark hover:text-ink dark:hover:text-ink-dark transition-colors">
           Đổi mã PIN
@@ -177,7 +225,9 @@
   <!-- ==================== 5. HERO LEAD STORY (2-COLUMN ASYMMETRIC) ==================== -->
   <section id="leadStorySection" class="border-b border-hairline dark:border-hairline-dark">
     <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
-      <div id="leadStoryContainer" class="grid grid-cols-1 lg:grid-cols-12"></div>
+      <div id="leadStoryContainer" class="grid grid-cols-1 lg:grid-cols-12">
+        <!-- Rendered by JS -->
+      </div>
     </div>
   </section>
 
@@ -200,7 +250,9 @@
         </button>
       </div>
 
-      <div id="cinemaGrid" class="grid grid-cols-1 md:grid-cols-3 gap-0 md:divide-x divide-[#2E2D28]"></div>
+      <div id="cinemaGrid" class="grid grid-cols-1 md:grid-cols-3 gap-0 md:divide-x divide-[#2E2D28]">
+        <!-- Rendered by JS -->
+      </div>
     </div>
   </section>
 
@@ -214,10 +266,12 @@
     </div>
 
     <div id="syncLoading" class="hidden py-10 text-center font-mono text-xs text-muted dark:text-muted-dark">
-      Đang đồng bộ dữ liệu từ Firebase Firestore...
+      Đang đồng bộ dữ liệu từ Google Sheets...
     </div>
 
-    <div id="editorialFeedGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10"></div>
+    <div id="editorialFeedGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10">
+      <!-- Rendered by JS -->
+    </div>
 
     <div id="emptyFeedState" class="hidden py-16 text-center border border-hairline dark:border-hairline-dark bg-surface dark:bg-surface-dark rounded-[2px]">
       <p class="font-serif text-xl text-ink dark:text-ink-dark">Không tìm thấy bài viết phù hợp.</p>
@@ -231,7 +285,7 @@
       <div class="space-y-1">
         <div class="font-serif text-lg font-medium text-ink dark:text-ink-dark">SỐNG XANH.</div>
         <p class="text-xs text-muted dark:text-muted-dark">
-          Tạp chí &amp; Diễn đàn Lối sống xanh học đường · Đồng bộ trực tuyến 24/7 với Firebase Firestore.
+          Tạp chí &amp; Diễn đàn Lối sống xanh học đường. Hỗ trợ triển khai miễn phí 24/7 trên GitHub Pages, Vercel và Google Sheets.
         </p>
       </div>
 
@@ -250,7 +304,7 @@
   <!-- ==================== MODAL 1: ARTICLE, VIDEO & COMMENTS READER ==================== -->
   <div id="readerModal" class="fixed inset-0 z-50 hidden bg-ink/75 dark:bg-black/80 backdrop-blur-[2px] overflow-y-auto">
     <div class="min-h-screen flex items-start justify-center p-0 sm:p-6">
-      <div class="w-full max-w-4xl bg-paper dark:bg-paper-dark border-x sm:border border-hairline dark:border-hairline-dark rounded-none sm:rounded-[2px] my-0 sm:my-4">
+      <div class="w-full max-w-4xl bg-paper style="background-color: var(--sx-paper); color: var(--sx-ink);" dark:bg-paper-dark border-x sm:border border-hairline dark:border-hairline-dark rounded-none sm:rounded-[2px] my-0 sm:my-4">
         <div class="sticky top-0 z-10 bg-surface/95 dark:bg-surface-dark/95 backdrop-blur-sm border-b border-hairline dark:border-hairline-dark px-5 sm:px-8 h-14 flex items-center justify-between gap-4">
           <div id="readerMetaTop" class="font-mono text-[11px] uppercase tracking-wider text-muted dark:text-muted-dark truncate"></div>
           <button id="btnCloseReader" type="button" class="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-muted dark:text-muted-dark hover:text-ink dark:hover:text-ink-dark py-1 shrink-0">
@@ -258,7 +312,10 @@
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
           </button>
         </div>
-        <div id="readerContent" class="p-5 sm:p-8 lg:p-10 space-y-8"></div>
+
+        <div id="readerContent" class="p-5 sm:p-8 lg:p-10 space-y-8">
+          <!-- Rendered by JS -->
+        </div>
       </div>
     </div>
   </div>
@@ -266,7 +323,7 @@
   <!-- ==================== MODAL 2: SUBMIT POST / ENGLISH CLIP ==================== -->
   <div id="submitModal" class="fixed inset-0 z-50 hidden bg-ink/75 dark:bg-black/80 backdrop-blur-[2px] overflow-y-auto">
     <div class="min-h-screen flex items-start justify-center p-0 sm:p-6">
-      <div class="w-full max-w-2xl bg-paper dark:bg-paper-dark border-x sm:border border-hairline dark:border-hairline-dark rounded-none sm:rounded-[2px] my-0 sm:my-4">
+      <div class="w-full max-w-2xl bg-paper style="background-color: var(--sx-paper); color: var(--sx-ink);" dark:bg-paper-dark border-x sm:border border-hairline dark:border-hairline-dark rounded-none sm:rounded-[2px] my-0 sm:my-4">
         <div class="border-b border-hairline dark:border-hairline-dark bg-surface dark:bg-surface-dark px-5 sm:px-7 h-14 flex items-center justify-between">
           <span id="submitModalTitle" class="font-mono text-xs uppercase tracking-widest font-semibold text-ink dark:text-ink-dark">Gửi bài cộng tác / Clip Tiếng Anh</span>
           <button id="btnCloseSubmit" type="button" class="text-muted dark:text-muted-dark hover:text-ink dark:hover:text-ink-dark p-1" aria-label="Đóng">
@@ -314,6 +371,7 @@
             </div>
           </div>
 
+          <!-- Video Input & Preview -->
           <div class="p-4 border border-hairline dark:border-hairline-dark bg-surface dark:bg-surface-dark rounded-[2px] space-y-3">
             <div class="flex items-center justify-between gap-2">
               <label class="font-mono text-[11px] uppercase tracking-wider text-ink dark:text-ink-dark font-semibold">Video (YouTube / Google Drive / MP4)</label>
@@ -374,7 +432,7 @@
   <!-- ==================== MODAL 3: ADMIN LOGIN & PIN SETTINGS ==================== -->
   <div id="adminLoginModal" class="fixed inset-0 z-50 hidden bg-ink/75 dark:bg-black/80 backdrop-blur-[2px] overflow-y-auto">
     <div class="min-h-screen flex items-center justify-center p-4">
-      <div class="w-full max-w-md bg-paper dark:bg-paper-dark border border-hairline dark:border-hairline-dark rounded-[2px]">
+      <div class="w-full max-w-md bg-paper style="background-color: var(--sx-paper); color: var(--sx-ink);" dark:bg-paper-dark border border-hairline dark:border-hairline-dark rounded-[2px]">
         <div class="border-b border-hairline dark:border-hairline-dark bg-surface dark:bg-surface-dark px-6 h-14 flex items-center justify-between">
           <span class="font-mono text-xs uppercase tracking-widest font-semibold text-ink dark:text-ink-dark">Đăng nhập Chủ trang</span>
           <button id="btnCloseAdminLogin" type="button" class="text-muted dark:text-muted-dark hover:text-ink dark:hover:text-ink-dark p-1" aria-label="Đóng">
@@ -384,8 +442,11 @@
 
         <form id="adminLoginForm" class="p-6 space-y-4">
           <p class="text-xs text-muted dark:text-muted-dark leading-relaxed">
-            Chủ trang có quyền duyệt bài cộng tác, đăng bài trực tiếp, ghim bài tiêu điểm, ghim hoặc xóa bình luận và quản lý đồng bộ 24/7.
+            Chủ trang có quyền duyệt bài cộng tác, đăng bài trực tiếp, ghim bài tiêu điểm, ghim hoặc xóa bình luận và cấu hình đồng bộ Google Sheets.
           </p>
+          <div class="px-3 py-2 border border-hairline dark:border-hairline-dark bg-surface dark:bg-surface-dark font-mono text-[11px] text-forest dark:text-forest-dark rounded-[2px]">
+            Mã PIN mặc định để dùng thử: <strong>2026</strong> (có thể đổi sau khi đăng nhập).
+          </div>
           <div>
             <label class="block font-mono text-[11px] uppercase tracking-wider text-muted dark:text-muted-dark mb-1.5">Tên hiển thị Chủ trang</label>
             <input id="inputAdminName" type="text" value="Ban Biên Tập" required class="w-full px-3 py-2 bg-surface dark:bg-surface-dark border border-hairline dark:border-hairline-dark rounded-[2px] text-sm text-ink dark:text-ink-dark focus:outline-none focus:border-forest dark:focus:border-forest-dark" />
@@ -409,7 +470,7 @@
   <!-- Change PIN Modal -->
   <div id="pinSettingsModal" class="fixed inset-0 z-50 hidden bg-ink/75 dark:bg-black/80 backdrop-blur-[2px] overflow-y-auto">
     <div class="min-h-screen flex items-center justify-center p-4">
-      <div class="w-full max-w-md bg-paper dark:bg-paper-dark border border-hairline dark:border-hairline-dark rounded-[2px]">
+      <div class="w-full max-w-md bg-paper style="background-color: var(--sx-paper); color: var(--sx-ink);" dark:bg-paper-dark border border-hairline dark:border-hairline-dark rounded-[2px]">
         <div class="border-b border-hairline dark:border-hairline-dark bg-surface dark:bg-surface-dark px-6 h-14 flex items-center justify-between">
           <span class="font-mono text-xs uppercase tracking-widest font-semibold text-ink dark:text-ink-dark">Đổi mã PIN Chủ trang</span>
           <button id="btnClosePinSettings" type="button" class="text-muted dark:text-muted-dark hover:text-ink dark:hover:text-ink-dark p-1">
@@ -433,7 +494,7 @@
   <!-- ==================== MODAL 4: ADMIN MODERATION QUEUE DRAWER ==================== -->
   <div id="moderationModal" class="fixed inset-0 z-50 hidden bg-ink/75 dark:bg-black/80 backdrop-blur-[2px] overflow-y-auto">
     <div class="min-h-screen flex items-start justify-center p-0 sm:p-6">
-      <div class="w-full max-w-3xl bg-paper dark:bg-paper-dark border-x sm:border border-hairline dark:border-hairline-dark rounded-none sm:rounded-[2px] my-0 sm:my-4">
+      <div class="w-full max-w-3xl bg-paper style="background-color: var(--sx-paper); color: var(--sx-ink);" dark:bg-paper-dark border-x sm:border border-hairline dark:border-hairline-dark rounded-none sm:rounded-[2px] my-0 sm:my-4">
         <div class="sticky top-0 z-10 bg-surface dark:bg-surface-dark border-b border-hairline dark:border-hairline-dark px-5 sm:px-7 h-14 flex items-center justify-between">
           <span class="font-mono text-xs uppercase tracking-widest font-semibold text-ink dark:text-ink-dark">Hàng đợi kiểm duyệt bài học sinh</span>
           <button id="btnCloseModeration" type="button" class="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-muted dark:text-muted-dark hover:text-ink dark:hover:text-ink-dark">
@@ -441,36 +502,146 @@
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
           </button>
         </div>
-        <div id="moderationList" class="p-5 sm:p-7 space-y-6"></div>
+        <div id="moderationList" class="p-5 sm:p-7 space-y-6">
+          <!-- Rendered by JS -->
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== MODAL 5: FIRESTORE 24/7 SYNC STATUS ==================== -->
+  <!-- ==================== MODAL 5: GOOGLE SHEETS 24/7 SYNC ==================== -->
   <div id="sheetsModal" class="fixed inset-0 z-50 hidden bg-ink/75 dark:bg-black/80 backdrop-blur-[2px] overflow-y-auto">
     <div class="min-h-screen flex items-start justify-center p-0 sm:p-6">
-      <div class="w-full max-w-2xl bg-paper dark:bg-paper-dark border-x sm:border border-hairline dark:border-hairline-dark rounded-none sm:rounded-[2px] my-0 sm:my-4">
+      <div class="w-full max-w-3xl bg-paper style="background-color: var(--sx-paper); color: var(--sx-ink);" dark:bg-paper-dark border-x sm:border border-hairline dark:border-hairline-dark rounded-none sm:rounded-[2px] my-0 sm:my-4">
         <div class="border-b border-hairline dark:border-hairline-dark bg-surface dark:bg-surface-dark px-5 sm:px-7 h-14 flex items-center justify-between">
-          <span class="font-mono text-xs uppercase tracking-widest font-semibold text-ink dark:text-ink-dark">Đồng bộ Firebase Firestore 24/7</span>
+          <span class="font-mono text-xs uppercase tracking-widest font-semibold text-ink dark:text-ink-dark">Đồng bộ Google Sheets 24/7 (Posts &amp; Comments)</span>
           <button id="btnCloseSheets" type="button" class="text-muted dark:text-muted-dark hover:text-ink dark:hover:text-ink-dark p-1">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
           </button>
         </div>
-        <div class="p-5 sm:p-7 space-y-4">
-          <p class="text-xs text-muted dark:text-muted-dark leading-relaxed">
-            Dữ liệu bài viết, bình luận, chế độ kiểm duyệt và mã PIN Chủ trang được đồng bộ trực tiếp theo thời gian thực trên Firebase Firestore (<code class="font-mono">song-xanh-fcd98</code>).
-          </p>
-          <div class="flex flex-wrap items-center gap-3 pt-1">
-            <button id="btnTestSyncSheets" type="button" class="px-4 py-2 bg-forest hover:bg-forest-hover text-paper font-mono text-[11px] uppercase tracking-wider rounded-[2px] transition-colors">
-              Đồng bộ ngay
-            </button>
-            <button id="btnDisconnectSheets" type="button" class="px-4 py-2 border border-hairline dark:border-hairline-dark text-muted dark:text-muted-dark hover:text-ink dark:hover:text-ink-dark font-mono text-[11px] uppercase tracking-wider rounded-[2px]">
-              Đóng
-            </button>
+
+        <div class="p-5 sm:p-7 space-y-6">
+          <div class="space-y-2">
+            <label class="block font-mono text-[11px] uppercase tracking-wider text-muted dark:text-muted-dark">Google Apps Script Web App URL</label>
+            <input id="inputSheetsUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2.5 bg-surface dark:bg-surface-dark border border-hairline dark:border-hairline-dark rounded-[2px] font-mono text-xs text-ink dark:text-ink-dark focus:outline-none focus:border-forest" />
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button id="btnTestSyncSheets" type="button" class="px-4 py-2 bg-forest hover:bg-forest-hover text-paper font-mono text-[11px] uppercase tracking-wider rounded-[2px] transition-colors">
+                Lưu &amp; Đồng bộ ngay
+              </button>
+              <button id="btnDisconnectSheets" type="button" class="px-4 py-2 border border-hairline dark:border-hairline-dark text-muted dark:text-muted-dark hover:text-ink dark:hover:text-ink-dark font-mono text-[11px] uppercase tracking-wider rounded-[2px]">
+                Dùng chế độ Local
+              </button>
+            </div>
           </div>
-          <div id="gasCodeBlock" class="hidden"></div>
-          <button id="btnCopyGas" type="button" class="hidden"></button>
-          <input id="inputSheetsUrl" type="hidden" />
+
+          <div class="border-t border-hairline dark:border-hairline-dark pt-5 space-y-2">
+            <h4 class="font-mono text-[11px] uppercase tracking-wider text-ink dark:text-ink-dark font-semibold">4 bước triển khai miễn phí 24/7</h4>
+            <ol class="text-xs text-muted dark:text-muted-dark space-y-1.5 list-decimal list-inside leading-relaxed">
+              <li>Tạo một Google Sheet mới, vào <strong>Tiện ích mở rộng &rarr; Apps Script</strong>.</li>
+              <li>Dán toàn bộ mã <code>Code.gs</code> bên dưới (tự động tạo 2 tab <code>Posts</code> và <code>Comments</code>, kiểm tra <code>ADMIN_PIN</code> phía máy chủ).</li>
+              <li>Bấm <strong>Triển khai (Deploy) &rarr; Tùy chọn triển khai mới &rarr; Ứng dụng web</strong>, chọn quyền truy cập là <strong>Bất kỳ ai (Anyone)</strong>.</li>
+              <li>Dán Web App URL vào ô phía trên và đẩy file HTML này lên <strong>GitHub Pages</strong> hoặc <strong>Vercel</strong>.</li>
+            </ol>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-muted dark:text-muted-dark">Code.gs (Posts + Comments + Admin PIN)</span>
+              <button id="btnCopyGas" type="button" class="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-forest dark:text-forest-dark hover:underline">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <span>Sao chép Code.gs</span>
+              </button>
+            </div>
+            <pre id="gasCodeBlock" class="p-4 bg-[#131311] text-[#ECE9E0] font-mono text-[11px] leading-relaxed overflow-x-auto rounded-[2px] border border-hairline dark:border-hairline-dark max-h-72">const ADMIN_PIN = '2026'; // Đổi mã PIN quản trị tại đây
+
+function getOrCreateSheet(name) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName(name);
+  if (!sh) {
+    sh = ss.insertSheet(name);
+    sh.appendRow(['id', 'payload', 'updated_at']);
+  }
+  return sh;
+}
+
+function readItems(name) {
+  const rows = getOrCreateSheet(name).getDataRange().getValues();
+  const out = [];
+  for (let i = 1; i &lt; rows.length; i++) {
+    if (!rows[i][0]) continue;
+    try { out.push(JSON.parse(rows[i][1])); } catch (e) {}
+  }
+  return out;
+}
+
+function upsertItem(name, item) {
+  const sh = getOrCreateSheet(name);
+  const rows = sh.getDataRange().getValues();
+  for (let i = 1; i &lt; rows.length; i++) {
+    if (String(rows[i][0]) === String(item.id)) {
+      sh.getRange(i + 1, 2, 1, 2).setValues([[JSON.stringify(item), new Date().toISOString()]]);
+      return;
+    }
+  }
+  sh.appendRow([item.id, JSON.stringify(item), new Date().toISOString()]);
+}
+
+function deleteItem(name, id) {
+  const sh = getOrCreateSheet(name);
+  const rows = sh.getDataRange().getValues();
+  for (let i = rows.length - 1; i &gt;= 1; i--) {
+    if (String(rows[i][0]) === String(id)) sh.deleteRow(i + 1);
+  }
+}
+
+function doGet() {
+  return ContentService.createTextOutput(JSON.stringify({
+    posts: readItems('Posts').reverse(),
+    comments: readItems('Comments')
+  })).setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  const body = JSON.parse(e.postData.contents || '{}');
+  const action = body.action;
+  const isAdmin = String(body.pin || '') === ADMIN_PIN;
+
+  if (action === 'addPost') {
+    const post = body.post;
+    if (!isAdmin) post.status = 'pending';
+    upsertItem('Posts', post);
+  } else if (action === 'approvePost' &amp;&amp; isAdmin) {
+    const posts = readItems('Posts');
+    const p = posts.find(x =&gt; x.id === body.id);
+    if (p) { p.status = 'approved'; upsertItem('Posts', p); }
+  } else if (action === 'deletePost' &amp;&amp; isAdmin) {
+    deleteItem('Posts', body.id);
+  } else if (action === 'togglePinPost' &amp;&amp; isAdmin) {
+    const posts = readItems('Posts');
+    posts.forEach(p =&gt; {
+      p.pinned = (p.id === body.id) ? !p.pinned : false;
+      upsertItem('Posts', p);
+    });
+  } else if (action === 'addComment') {
+    const c = body.comment;
+    if (c.role === 'admin' &amp;&amp; !isAdmin) c.role = 'viewer';
+    upsertItem('Comments', c);
+  } else if (action === 'deleteComment' &amp;&amp; isAdmin) {
+    deleteItem('Comments', body.id);
+  } else if (action === 'togglePinComment' &amp;&amp; isAdmin) {
+    const list = readItems('Comments');
+    const c = list.find(x =&gt; x.id === body.id);
+    if (c) { c.pinned = !c.pinned; upsertItem('Comments', c); }
+  } else if (action === 'toggleLike') {
+    const posts = readItems('Posts');
+    const p = posts.find(x =&gt; x.id === body.id);
+    if (p) { p.likes = Math.max(0, (p.likes || 0) + (body.delta || 1)); upsertItem('Posts', p); }
+  }
+
+  return ContentService.createTextOutput(JSON.stringify({ ok: true }))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+          </div>
         </div>
       </div>
     </div>
@@ -503,6 +674,7 @@
 
     const FALLBACK_BG = 'linear-gradient(135deg, #213026 0%, #131311 100%)';
 
+    // 5 Approved Posts + 1 Pre-seeded Pending Student Submission
     const SEED_POSTS = [
       {
         id: 'post-seed-1',
@@ -642,6 +814,7 @@
       { id: 'c-10', postId: 'post-seed-5', parentId: 'c-9', author: 'Ban Biên Tập', className: 'CLB SỐNG XANH', role: 'admin', pinned: false, date: '08 THG 12 · 16:45', text: 'Tuyệt vời, cảm ơn Gia Bảo rất nhiều. Kệ mở cửa xuyên suốt các giờ ra chơi nhé.', upvotes: 4 }
     ];
 
+    // Application State
     let state = {
       posts: [],
       comments: [],
@@ -651,10 +824,9 @@
       search: '',
       isAdmin: false,
       adminName: 'Ban Biên Tập',
-      adminPin: '2119',
+      adminPin: '2026',
       moderationEnabled: true,
       sheetsUrl: '',
-      cloudConnected: false,
       activeReaderPostId: null,
       replyingToCommentId: null,
       tempVideoBlob: '',
@@ -663,6 +835,7 @@
       isSpeaking: false,
     };
 
+    // ==================== UTILITIES ====================
     function esc(str) {
       if (!str) return '';
       return String(str)
@@ -711,6 +884,7 @@
       return `${String(d.getDate()).padStart(2, '0')} THG ${d.getMonth() + 1} · ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
     }
 
+    // ==================== VIDEO PARSER ====================
     function parseVideoUrl(url) {
       if (!url || typeof url !== 'string') return null;
       const u = url.trim();
@@ -731,7 +905,7 @@
 
     function renderVideoPlayer(url) {
       const parsed = parseVideoUrl(url);
-      if (!parsed || !parsed.src) return '';
+      if (!parsed) return '';
       if (parsed.kind === 'direct') {
         return `<video controls playsinline class="w-full h-full object-cover bg-black"><source src="${esc(parsed.src)}" /></video>`;
       }
@@ -759,6 +933,7 @@
       });
     }
 
+    // ==================== WEB SPEECH API (ENGLISH TTS) ====================
     function stopTTS() {
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       state.isSpeaking = false;
@@ -792,6 +967,7 @@
       window.speechSynthesis.speak(utt);
     }
 
+    // ==================== PERSISTENCE & SHEETS SYNC ====================
     function initTheme() {
       const saved = localStorage.getItem(STORAGE.THEME);
       if (saved === 'dark') {
@@ -813,7 +989,7 @@
 
         state.likedPosts = new Set(JSON.parse(localStorage.getItem(STORAGE.LIKES) || '[]'));
         state.upvotedComments = new Set(JSON.parse(localStorage.getItem(STORAGE.COMMENT_UPVOTES) || '[]'));
-        state.adminPin = localStorage.getItem(STORAGE.ADMIN_PIN) || '';
+        state.adminPin = localStorage.getItem(STORAGE.ADMIN_PIN) || '2026';
         state.moderationEnabled = localStorage.getItem(STORAGE.MOD_MODE) !== 'off';
         state.sheetsUrl = localStorage.getItem(STORAGE.SHEETS_URL) || '';
 
@@ -895,15 +1071,16 @@
           state.comments = data.comments;
           saveComments();
         }
-        showToast('Đã đồng bộ Posts & Comments');
+        showToast('Đã đồng bộ Posts & Comments từ Google Sheets');
       } catch (e) {
-        showToast('Không thể đồng bộ từ nguồn ngoài');
+        showToast('Không thể kết nối Google Sheets');
       } finally {
         loader.classList.add('hidden');
         renderAll();
       }
     }
 
+    // ==================== ROLE & HEADER UI ====================
     function renderRoleUI() {
       const roleDot = document.getElementById('roleDot');
       const roleBadgeText = document.getElementById('roleBadgeText');
@@ -934,22 +1111,19 @@
 
       pendingCountBadge.textContent = String(pendingCount);
       modLabel.textContent = state.moderationEnabled ? 'BẬT' : 'TẮT';
-      const isConnected = Boolean(state.cloudConnected || state.sheetsUrl);
-      syncDot.className = isConnected
-        ? 'w-1.5 h-1.5 rounded-full bg-forest dark:bg-forest-dark'
-        : 'w-1.5 h-1.5 rounded-full bg-muted/60';
+      syncDot.className = state.sheetsUrl ? 'w-1.5 h-1.5 rounded-full bg-forest dark:bg-forest-dark' : 'w-1.5 h-1.5 rounded-full bg-muted/60';
     }
 
+    // ==================== RENDERING CONTENT ====================
     function getCommentCount(postId) {
       return state.comments.filter(c => c.postId === postId).length;
     }
 
     function renderImgTag(url, alt, extraClass = '') {
-      const cleanUrl = (url || '').trim();
-      if (!cleanUrl || (!/^https?:\/\//i.test(cleanUrl) && !cleanUrl.startsWith('data:image/'))) {
+      if (!url) {
         return `<div class="w-full h-full flex items-center justify-center font-mono text-[11px] uppercase tracking-widest text-paper/60" style="background:${FALLBACK_BG}">SỐNG XANH</div>`;
       }
-      return `<img src="${esc(cleanUrl)}" alt="${esc(alt)}" loading="lazy" onerror="this.remove();" class="w-full h-full object-cover ${extraClass}" />`;
+      return `<img src="${esc(url)}" alt="${esc(alt)}" loading="lazy" onerror="this.style.display='none';this.parentElement.style.background='${FALLBACK_BG}';" class="w-full h-full object-cover ${extraClass}" />`;
     }
 
     function renderLeadStory() {
@@ -1164,6 +1338,7 @@
       renderMainFeed();
     }
 
+    // ==================== READER MODAL & FULL COMMENTS SYSTEM ====================
     function openReader(postId) {
       const post = state.posts.find(p => p.id === postId);
       if (!post) return;
@@ -1240,6 +1415,7 @@
 
         ${bilingualSection}
 
+        <!-- Post Footer Actions -->
         <div class="pt-6 border-t border-hairline dark:border-hairline-dark flex flex-wrap items-center justify-between gap-4">
           <div class="flex flex-wrap items-center gap-3">
             <button id="btnReaderLike" type="button" class="inline-flex items-center gap-2 px-4 py-2 border border-hairline dark:border-hairline-dark rounded-[2px] font-mono text-[11px] uppercase tracking-wider ${isLiked ? 'text-forest dark:text-forest-dark border-forest dark:border-forest-dark' : 'text-ink dark:text-ink-dark hover:border-ink dark:hover:border-ink-dark'} transition-colors">
@@ -1263,9 +1439,13 @@
           ` : ''}
         </div>
 
-        <section id="commentsSection" class="pt-8 border-t-2 border-ink dark:border-ink-dark space-y-6"></section>
+        <!-- DEDICATED COMMENTS & DISCUSSION SECTION -->
+        <section id="commentsSection" class="pt-8 border-t-2 border-ink dark:border-ink-dark space-y-6">
+          <!-- Rendered by renderCommentsSection() -->
+        </section>
       `;
 
+      // Bind Reader Media & Script Controls
       const ttsBtn = document.getElementById('btnReaderTTS');
       if (ttsBtn && post.enScript) {
         ttsBtn.addEventListener('click', () => toggleTTS(post.enScript, ttsBtn));
@@ -1378,6 +1558,7 @@
         <div class="divide-y divide-hairline dark:divide-hairline-dark">${listHtml}</div>
       `;
 
+      // Bind new comment submit
       document.getElementById('commentForm').addEventListener('submit', (e) => {
         e.preventDefault();
         const text = document.getElementById('commentTextInput').value.trim();
@@ -1415,6 +1596,7 @@
         showToast('Đã đăng bình luận');
       });
 
+      // Bind reply form if open
       const replyForm = document.getElementById('inlineReplyForm');
       if (replyForm) {
         replyForm.addEventListener('submit', (e) => {
@@ -1529,6 +1711,7 @@
       document.body.style.overflow = '';
     }
 
+    // ==================== ACTIONS (POSTS & COMMENTS) ====================
     function toggleLikePost(id) {
       const post = state.posts.find(p => p.id === id);
       if (!post) return;
@@ -1569,6 +1752,7 @@
       showToast('Đã xóa bài viết');
     }
 
+    // ==================== MODERATION QUEUE (ADMIN ONLY) ====================
     function renderModerationQueue() {
       const list = document.getElementById('moderationList');
       const pending = state.posts.filter(p => p.status === 'pending');
@@ -1604,6 +1788,7 @@
       }).join('');
     }
 
+    // ==================== SUBMIT MODAL ====================
     function openSubmitModal(defaultType = 'english-clip') {
       setSubmitType(defaultType);
       const titleEl = document.getElementById('submitModalTitle');
@@ -1663,13 +1848,16 @@
       }
     }
 
+    // ==================== EVENT BINDING ====================
     function bindEvents() {
+      // Theme Toggle
       document.getElementById('btnToggleTheme').addEventListener('click', () => {
         const isDark = document.documentElement.classList.toggle('dark');
         localStorage.setItem(STORAGE.THEME, isDark ? 'dark' : 'light');
         document.getElementById('themeLabel').textContent = isDark ? 'Sáng' : 'Tối';
       });
 
+      // Admin Auth Button in Top Bar
       document.getElementById('btnAdminAuth').addEventListener('click', () => {
         if (state.isAdmin) {
           logoutAdmin();
@@ -1690,6 +1878,7 @@
 
       document.getElementById('btnAdminLogout').addEventListener('click', logoutAdmin);
 
+      // Admin Login Modal
       const closeAdminLogin = () => {
         document.getElementById('adminLoginModal').classList.add('hidden');
         document.body.style.overflow = '';
@@ -1700,12 +1889,9 @@
         e.preventDefault();
         const name = document.getElementById('inputAdminName').value.trim() || 'Ban Biên Tập';
         const pin = document.getElementById('inputAdminPin').value.trim();
-        const validPin = (state.adminPin || '').trim();
-        if (!validPin || pin !== validPin) {
+        if (pin !== state.adminPin) {
           const err = document.getElementById('adminLoginError');
-          err.textContent = !validPin
-            ? 'Chưa có mã PIN trên hệ thống. Hãy thiết lập mã PIN qua Firestore.'
-            : 'Mã PIN không chính xác. Vui lòng thử lại.';
+          err.textContent = 'Mã PIN không chính xác. Vui lòng thử lại.';
           err.classList.remove('hidden');
           return;
         }
@@ -1717,6 +1903,7 @@
         showToast(`Đã đăng nhập Chủ trang: ${name}`);
       });
 
+      // Change PIN Modal
       const closePinModal = () => {
         document.getElementById('pinSettingsModal').classList.add('hidden');
         document.body.style.overflow = '';
@@ -1738,6 +1925,7 @@
         showToast('Đã cập nhật mã PIN Chủ trang');
       });
 
+      // Moderation Mode Toggle
       document.getElementById('btnToggleModerationMode').addEventListener('click', () => {
         state.moderationEnabled = !state.moderationEnabled;
         localStorage.setItem(STORAGE.MOD_MODE, state.moderationEnabled ? 'on' : 'off');
@@ -1745,6 +1933,7 @@
         showToast(`Kiểm duyệt bài trước khi đăng: ${state.moderationEnabled ? 'BẬT' : 'TẮT'}`);
       });
 
+      // Moderation Queue Modal
       const closeMod = () => {
         document.getElementById('moderationModal').classList.add('hidden');
         document.body.style.overflow = '';
@@ -1780,6 +1969,7 @@
         }
       });
 
+      // Filter & Search
       document.getElementById('filterTabs').addEventListener('click', (e) => {
         const btn = e.target.closest('.filter-tab');
         if (!btn) return;
@@ -1802,6 +1992,7 @@
         document.getElementById('pendingNoticeBanner').classList.add('hidden');
       });
 
+      // Global Delegation for Feed, Lead, Cinema & Comments
       document.addEventListener('click', (e) => {
         const likeBtn = e.target.closest('.js-like-post');
         if (likeBtn) { e.stopPropagation(); toggleLikePost(likeBtn.dataset.likeId); return; }
@@ -1815,6 +2006,7 @@
         const openEl = e.target.closest('.js-open-reader');
         if (openEl) { openReader(openEl.dataset.openId); return; }
 
+        // Comments interactions inside Reader
         const upv = e.target.closest('.js-upvote-comment');
         if (upv && state.activeReaderPostId) {
           const cid = upv.dataset.upvoteComment;
@@ -1872,11 +2064,13 @@
         }
       });
 
+      // Reader Close
       document.getElementById('btnCloseReader').addEventListener('click', closeReader);
       document.getElementById('readerModal').addEventListener('click', (e) => {
         if (e.target.id === 'readerModal') closeReader();
       });
 
+      // Submit Modal Open/Close
       document.getElementById('btnPrimarySubmit').addEventListener('click', () => openSubmitModal('english-clip'));
       document.getElementById('btnAdminPublish').addEventListener('click', () => openSubmitModal('english-clip'));
       document.getElementById('btnSubmitClipShortcut').addEventListener('click', () => openSubmitModal('english-clip'));
@@ -1969,12 +2163,14 @@
         }
       });
 
+      // Sheets Sync Modal
       const sheetsModal = document.getElementById('sheetsModal');
       const closeSheets = () => {
         sheetsModal.classList.add('hidden');
         document.body.style.overflow = '';
       };
       document.getElementById('btnOpenSheets').addEventListener('click', () => {
+        document.getElementById('inputSheetsUrl').value = state.sheetsUrl;
         sheetsModal.classList.remove('hidden');
         document.body.style.overflow = 'hidden';
       });
@@ -1983,8 +2179,28 @@
         if (e.target.id === 'sheetsModal') closeSheets();
       });
 
-      document.getElementById('btnDisconnectSheets').addEventListener('click', closeSheets);
+      document.getElementById('btnTestSyncSheets').addEventListener('click', () => {
+        const url = document.getElementById('inputSheetsUrl').value.trim();
+        state.sheetsUrl = url;
+        localStorage.setItem(STORAGE.SHEETS_URL, url);
+        renderRoleUI();
+        closeSheets();
+        if (url) fetchFromSheets();
+      });
 
+      document.getElementById('btnDisconnectSheets').addEventListener('click', () => {
+        state.sheetsUrl = '';
+        localStorage.setItem(STORAGE.SHEETS_URL, '');
+        renderRoleUI();
+        closeSheets();
+        showToast('Đã chuyển về chế độ lưu Local');
+      });
+
+      document.getElementById('btnCopyGas').addEventListener('click', () => {
+        copyText(document.getElementById('gasCodeBlock').textContent);
+      });
+
+      // JSON Backup Export / Import
       document.getElementById('btnExportJson').addEventListener('click', () => {
         const blob = new Blob([JSON.stringify({ posts: state.posts, comments: state.comments }, null, 2)], { type: 'application/json' });
         const a = document.createElement('a');
@@ -2016,6 +2232,7 @@
       });
     }
 
+    // ==================== BOOTSTRAP ====================
     window.addEventListener('DOMContentLoaded', () => {
       initTheme();
       loadStorage();
@@ -2024,7 +2241,6 @@
       if (state.sheetsUrl) fetchFromSheets();
     });
   </script>
-
   <!-- ==================== FIREBASE FIRESTORE 24/7 SYNC ==================== -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -2049,14 +2265,23 @@
         const commentsCol = db.collection('comments');
         const metaDoc = db.collection('settings').doc('config');
 
+        // Cập nhật nhãn giao diện từ "Google Sheets" sang "Firebase Firestore"
         const loadingEl = document.getElementById('syncLoading');
         if (loadingEl) loadingEl.textContent = 'Đang đồng bộ dữ liệu từ Firebase Firestore...';
 
-        function markCloudConnected(active) {
-          state.cloudConnected = Boolean(active);
+        const sheetsBtn = document.getElementById('btnOpenSheets');
+        if (sheetsBtn) {
+          const span = sheetsBtn.querySelector('span:last-child');
+          if (span) span.textContent = 'Firebase 24/7';
+        }
+
+        const sheetsTitle = document.querySelector('#sheetsModal .font-mono.text-xs');
+        if (sheetsTitle) sheetsTitle.textContent = 'Đồng bộ Firebase Firestore 24/7 (Posts & Comments)';
+
+        function setCloudDot(active) {
           const dot = document.getElementById('syncDot');
           if (!dot) return;
-          dot.className = state.cloudConnected
+          dot.className = active
             ? 'w-1.5 h-1.5 rounded-full bg-forest dark:bg-forest-dark'
             : 'w-1.5 h-1.5 rounded-full bg-muted/60';
         }
@@ -2103,6 +2328,7 @@
           await batch.commit();
         }
 
+        // Seed dữ liệu mẫu lần đầu nếu Firestore đang trống
         async function seedInitialCloudIfEmpty() {
           const snap = await postsCol.limit(1).get();
           if (!snap.empty) return;
@@ -2117,12 +2343,12 @@
           await batch.commit();
         }
 
+        // Lắng nghe realtime từ Firestore để mọi thiết bị đều tự cập nhật
         let isFirstSnapshot = true;
         function startRealtimeListeners() {
           if (loadingEl) loadingEl.classList.remove('hidden');
 
           postsCol.onSnapshot(async (snap) => {
-            markCloudConnected(true);
             if (snap.empty && isFirstSnapshot) {
               isFirstSnapshot = false;
               await seedInitialCloudIfEmpty();
@@ -2137,6 +2363,7 @@
             });
 
             if (cloudPosts.length) {
+              // Giữ thứ tự bài mới tạo lên đầu, bài ghim ưu tiên ở lead story
               cloudPosts.sort((a, b) => {
                 const ta = parseInt(String(a.id).replace('post-', ''), 10) || 0;
                 const tb = parseInt(String(b.id).replace('post-', ''), 10) || 0;
@@ -2150,15 +2377,15 @@
               }
             }
 
+            setCloudDot(true);
             if (loadingEl) loadingEl.classList.add('hidden');
           }, () => {
-            markCloudConnected(false);
+            setCloudDot(false);
             if (loadingEl) loadingEl.classList.add('hidden');
             showToast('Chưa thể đọc Firestore — kiểm tra tab Rules trên Firebase');
           });
 
           commentsCol.onSnapshot((snap) => {
-            markCloudConnected(true);
             const cloudComments = [];
             snap.forEach(doc => {
               const data = doc.data();
@@ -2176,21 +2403,17 @@
           });
 
           metaDoc.onSnapshot((doc) => {
-            markCloudConnected(true);
             if (!doc.exists) return;
-            const cfg = doc.data() || {};
-            if (typeof cfg.moderationEnabled === 'boolean') {
+            const cfg = doc.data();
+            if (cfg && typeof cfg.moderationEnabled === 'boolean') {
               state.moderationEnabled = cfg.moderationEnabled;
               localStorage.setItem(STORAGE.MOD_MODE, state.moderationEnabled ? 'on' : 'off');
+              renderRoleUI();
             }
-            if (typeof cfg.adminPin === 'string' && cfg.adminPin.trim().length >= 4) {
-              state.adminPin = cfg.adminPin.trim();
-              localStorage.setItem(STORAGE.ADMIN_PIN, state.adminPin);
-            }
-            renderRoleUI();
           });
         }
 
+        // Ghi đè hàm syncSheetsPost của file gốc để đẩy trực tiếp lên Firestore
         window.syncSheetsPost = async function(payload) {
           if (!payload || !payload.action) return;
           try {
@@ -2222,13 +2445,14 @@
             } else if (payload.action === 'deleteComment' && payload.id) {
               await deleteCommentFromFirestore(payload.id);
             }
-            markCloudConnected(true);
+            setCloudDot(true);
           } catch (err) {
-            markCloudConnected(false);
+            setCloudDot(false);
             showToast('Lỗi ghi dữ liệu lên Firestore');
           }
         };
 
+        // Đồng bộ trạng thái duyệt bài lên Firestore nếu Chủ trang bấm bật/tắt
         const modBtn = document.getElementById('btnToggleModerationMode');
         if (modBtn) {
           modBtn.addEventListener('click', () => {
@@ -2236,19 +2460,7 @@
           });
         }
 
-        const pinFormEl = document.getElementById('pinSettingsForm');
-        if (pinFormEl) {
-          pinFormEl.addEventListener('submit', () => {
-            const pinVal = (document.getElementById('inputNewPin')?.value || '').trim();
-            if (pinVal.length < 4) return;
-            metaDoc.set({ adminPin: pinVal }, { merge: true }).then(() => {
-              showToast('Đã lưu mã PIN lên Firestore');
-            }).catch(() => {
-              showToast('Chưa lưu được mã PIN lên Firestore');
-            });
-          });
-        }
-
+        // Bấm nút "Firebase 24/7" sẽ đồng bộ/kiểm tra lại dữ liệu ngay
         const syncBtn = document.getElementById('btnTestSyncSheets');
         if (syncBtn) {
           syncBtn.addEventListener('click', async () => {
@@ -2265,22 +2477,40 @@
             }
             state.comments = cList;
             saveComments();
-            markCloudConnected(true);
             renderAll();
-            const modal = document.getElementById('sheetsModal');
-            if (modal) {
-              modal.classList.add('hidden');
-              document.body.style.overflow = '';
-            }
             showToast('Đã đồng bộ trực tiếp với Firebase Firestore');
           });
         }
+// Đồng bộ mã PIN Chủ trang lên Firestore để đổi 1 lần dùng mọi nơi
+        let isApplyingRemotePin = false;
 
+        metaDoc.onSnapshot((doc) => {
+          if (!doc.exists) return;
+          const cfg = doc.data();
+          if (cfg && typeof cfg.adminPin === 'string' && cfg.adminPin.trim().length >= 4) {
+            isApplyingRemotePin = true;
+            state.adminPin = cfg.adminPin.trim();
+            localStorage.setItem(STORAGE.ADMIN_PIN, state.adminPin);
+            isApplyingRemotePin = false;
+          }
+        });
+
+        const pinFormEl = document.getElementById('pinSettingsForm');
+        if (pinFormEl) {
+          pinFormEl.addEventListener('submit', () => {
+            if (isApplyingRemotePin) return;
+            const pinVal = (document.getElementById('inputNewPin')?.value || '').trim();
+            if (pinVal.length < 4) return;
+            metaDoc.set({ adminPin: pinVal }, { merge: true }).catch(() => {
+              showToast('Chưa lưu được mã PIN lên Firestore');
+            });
+          });
+        }
         window.addEventListener('DOMContentLoaded', () => {
           startRealtimeListeners();
         });
       } catch (e) {
-        markCloudConnected(false);
+        setCloudDot(false);
       }
     })();
   </script>
