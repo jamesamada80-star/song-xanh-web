@@ -2195,5 +2195,254 @@ function doPost(e) {
       if (state.sheetsUrl) fetchFromSheets();
     });
   </script>
+  <!-- ==================== FIREBASE FIRESTORE 24/7 SYNC ==================== -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script>
+    (function initSongXanhFirestore() {
+      const firebaseConfig = {
+        apiKey: "AIzaSyDODvtuDn8IjAKDJvxtAffNJJFnXkkDCFA",
+        authDomain: "song-xanh-fcd98.firebaseapp.com",
+        projectId: "song-xanh-fcd98",
+        storageBucket: "song-xanh-fcd98.firebasestorage.app",
+        messagingSenderId: "928503564251",
+        appId: "1:928503564251:web:36635b51a109e5a3d809fe",
+        measurementId: "G-R7MPGQBGVT"
+      };
+
+      try {
+        if (!firebase.apps.length) {
+          firebase.initializeApp(firebaseConfig);
+        }
+        const db = firebase.firestore();
+        const postsCol = db.collection('posts');
+        const commentsCol = db.collection('comments');
+        const metaDoc = db.collection('settings').doc('config');
+
+        // Cập nhật nhãn giao diện từ "Google Sheets" sang "Firebase Firestore"
+        const loadingEl = document.getElementById('syncLoading');
+        if (loadingEl) loadingEl.textContent = 'Đang đồng bộ dữ liệu từ Firebase Firestore...';
+
+        const sheetsBtn = document.getElementById('btnOpenSheets');
+        if (sheetsBtn) {
+          const span = sheetsBtn.querySelector('span:last-child');
+          if (span) span.textContent = 'Firebase 24/7';
+        }
+
+        const sheetsTitle = document.querySelector('#sheetsModal .font-mono.text-xs');
+        if (sheetsTitle) sheetsTitle.textContent = 'Đồng bộ Firebase Firestore 24/7 (Posts & Comments)';
+
+        function setCloudDot(active) {
+          const dot = document.getElementById('syncDot');
+          if (!dot) return;
+          dot.className = active
+            ? 'w-1.5 h-1.5 rounded-full bg-forest dark:bg-forest-dark'
+            : 'w-1.5 h-1.5 rounded-full bg-muted/60';
+        }
+
+        function sanitizePostForCloud(p) {
+          return {
+            ...p,
+            videoUrl: p.videoUrl && p.videoUrl.startsWith('blob:') ? '' : (p.videoUrl || ''),
+            likes: Number(p.likes) || 0,
+            pinned: Boolean(p.pinned),
+            status: p.status || 'approved'
+          };
+        }
+
+        async function pushPostToFirestore(post) {
+          if (!post || !post.id) return;
+          await postsCol.doc(String(post.id)).set(sanitizePostForCloud(post), { merge: true });
+        }
+
+        async function deletePostFromFirestore(id) {
+          if (!id) return;
+          await postsCol.doc(String(id)).delete();
+          const snap = await commentsCol.where('postId', '==', String(id)).get();
+          const batch = db.batch();
+          snap.forEach(doc => batch.delete(doc.ref));
+          await batch.commit();
+        }
+
+        async function pushCommentToFirestore(comment) {
+          if (!comment || !comment.id) return;
+          await commentsCol.doc(String(comment.id)).set({
+            ...comment,
+            pinned: Boolean(comment.pinned),
+            upvotes: Number(comment.upvotes) || 0
+          }, { merge: true });
+        }
+
+        async function deleteCommentFromFirestore(id) {
+          if (!id) return;
+          await commentsCol.doc(String(id)).delete();
+          const replies = await commentsCol.where('parentId', '==', String(id)).get();
+          const batch = db.batch();
+          replies.forEach(doc => batch.delete(doc.ref));
+          await batch.commit();
+        }
+
+        // Seed dữ liệu mẫu lần đầu nếu Firestore đang trống
+        async function seedInitialCloudIfEmpty() {
+          const snap = await postsCol.limit(1).get();
+          if (!snap.empty) return;
+
+          const batch = db.batch();
+          SEED_POSTS.forEach(p => {
+            batch.set(postsCol.doc(String(p.id)), sanitizePostForCloud(p));
+          });
+          SEED_COMMENTS.forEach(c => {
+            batch.set(commentsCol.doc(String(c.id)), c);
+          });
+          await batch.commit();
+        }
+
+        // Lắng nghe realtime từ Firestore để mọi thiết bị đều tự cập nhật
+        let isFirstSnapshot = true;
+        function startRealtimeListeners() {
+          if (loadingEl) loadingEl.classList.remove('hidden');
+
+          postsCol.onSnapshot(async (snap) => {
+            if (snap.empty && isFirstSnapshot) {
+              isFirstSnapshot = false;
+              await seedInitialCloudIfEmpty();
+              return;
+            }
+            isFirstSnapshot = false;
+
+            const cloudPosts = [];
+            snap.forEach(doc => {
+              const data = doc.data();
+              if (data && data.id) cloudPosts.push(data);
+            });
+
+            if (cloudPosts.length) {
+              // Giữ thứ tự bài mới tạo lên đầu, bài ghim ưu tiên ở lead story
+              cloudPosts.sort((a, b) => {
+                const ta = parseInt(String(a.id).replace('post-', ''), 10) || 0;
+                const tb = parseInt(String(b.id).replace('post-', ''), 10) || 0;
+                return tb - ta;
+              });
+              state.posts = cloudPosts;
+              savePosts();
+              renderAll();
+              if (state.activeReaderPostId && !state.posts.some(p => p.id === state.activeReaderPostId)) {
+                closeReader();
+              }
+            }
+
+            setCloudDot(true);
+            if (loadingEl) loadingEl.classList.add('hidden');
+          }, () => {
+            setCloudDot(false);
+            if (loadingEl) loadingEl.classList.add('hidden');
+            showToast('Chưa thể đọc Firestore — kiểm tra tab Rules trên Firebase');
+          });
+
+          commentsCol.onSnapshot((snap) => {
+            const cloudComments = [];
+            snap.forEach(doc => {
+              const data = doc.data();
+              if (data && data.id) cloudComments.push(data);
+            });
+
+            if (cloudComments.length || !snap.empty) {
+              state.comments = cloudComments;
+              saveComments();
+              renderAll();
+              if (state.activeReaderPostId) {
+                renderCommentsSection(state.activeReaderPostId);
+              }
+            }
+          });
+
+          metaDoc.onSnapshot((doc) => {
+            if (!doc.exists) return;
+            const cfg = doc.data();
+            if (cfg && typeof cfg.moderationEnabled === 'boolean') {
+              state.moderationEnabled = cfg.moderationEnabled;
+              localStorage.setItem(STORAGE.MOD_MODE, state.moderationEnabled ? 'on' : 'off');
+              renderRoleUI();
+            }
+          });
+        }
+
+        // Ghi đè hàm syncSheetsPost của file gốc để đẩy trực tiếp lên Firestore
+        window.syncSheetsPost = async function(payload) {
+          if (!payload || !payload.action) return;
+          try {
+            if (payload.action === 'addPost' && payload.post) {
+              const postToSave = { ...payload.post };
+              if (!state.isAdmin && state.moderationEnabled) {
+                postToSave.status = 'pending';
+              }
+              await pushPostToFirestore(postToSave);
+            } else if (payload.action === 'approvePost' && payload.id) {
+              const found = state.posts.find(x => x.id === payload.id);
+              if (found) await pushPostToFirestore({ ...found, status: 'approved' });
+            } else if (payload.action === 'deletePost' && payload.id) {
+              await deletePostFromFirestore(payload.id);
+            } else if (payload.action === 'togglePinPost') {
+              const batch = db.batch();
+              state.posts.forEach(p => {
+                batch.set(postsCol.doc(String(p.id)), sanitizePostForCloud(p), { merge: true });
+              });
+              await batch.commit();
+            } else if (payload.action === 'toggleLike' && payload.id) {
+              const found = state.posts.find(x => x.id === payload.id);
+              if (found) await pushPostToFirestore(found);
+            } else if (payload.action === 'addComment' && payload.comment) {
+              await pushCommentToFirestore(payload.comment);
+            } else if (payload.action === 'togglePinComment' && payload.id) {
+              const found = state.comments.find(x => x.id === payload.id);
+              if (found) await pushCommentToFirestore(found);
+            } else if (payload.action === 'deleteComment' && payload.id) {
+              await deleteCommentFromFirestore(payload.id);
+            }
+            setCloudDot(true);
+          } catch (err) {
+            setCloudDot(false);
+            showToast('Lỗi ghi dữ liệu lên Firestore');
+          }
+        };
+
+        // Đồng bộ trạng thái duyệt bài lên Firestore nếu Chủ trang bấm bật/tắt
+        const modBtn = document.getElementById('btnToggleModerationMode');
+        if (modBtn) {
+          modBtn.addEventListener('click', () => {
+            metaDoc.set({ moderationEnabled: state.moderationEnabled }, { merge: true }).catch(() => {});
+          });
+        }
+
+        // Bấm nút "Firebase 24/7" sẽ đồng bộ/kiểm tra lại dữ liệu ngay
+        const syncBtn = document.getElementById('btnTestSyncSheets');
+        if (syncBtn) {
+          syncBtn.addEventListener('click', async () => {
+            await seedInitialCloudIfEmpty();
+            const pSnap = await postsCol.get();
+            const cSnap = await commentsCol.get();
+            const pList = [];
+            pSnap.forEach(d => pList.push(d.data()));
+            const cList = [];
+            cSnap.forEach(d => cList.push(d.data()));
+            if (pList.length) {
+              state.posts = pList;
+              savePosts();
+            }
+            state.comments = cList;
+            saveComments();
+            renderAll();
+            showToast('Đã đồng bộ trực tiếp với Firebase Firestore');
+          });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+          startRealtimeListeners();
+        });
+      } catch (e) {
+        setCloudDot(false);
+      }
+    })();
+  </script>
 </body>
 </html>
