@@ -2435,7 +2435,31 @@ function doPost(e) {
             showToast('Đã đồng bộ trực tiếp với Firebase Firestore');
           });
         }
+// Đồng bộ mã PIN Chủ trang lên Firestore để đổi 1 lần dùng mọi nơi
+        let isApplyingRemotePin = false;
 
+        metaDoc.onSnapshot((doc) => {
+          if (!doc.exists) return;
+          const cfg = doc.data();
+          if (cfg && typeof cfg.adminPin === 'string' && cfg.adminPin.trim().length >= 4) {
+            isApplyingRemotePin = true;
+            state.adminPin = cfg.adminPin.trim();
+            localStorage.setItem(STORAGE.ADMIN_PIN, state.adminPin);
+            isApplyingRemotePin = false;
+          }
+        });
+
+        const pinFormEl = document.getElementById('pinSettingsForm');
+        if (pinFormEl) {
+          pinFormEl.addEventListener('submit', () => {
+            if (isApplyingRemotePin) return;
+            const pinVal = (document.getElementById('inputNewPin')?.value || '').trim();
+            if (pinVal.length < 4) return;
+            metaDoc.set({ adminPin: pinVal }, { merge: true }).catch(() => {
+              showToast('Chưa lưu được mã PIN lên Firestore');
+            });
+          });
+        }
         window.addEventListener('DOMContentLoaded', () => {
           startRealtimeListeners();
         });
