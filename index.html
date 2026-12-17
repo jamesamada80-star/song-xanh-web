@@ -59,35 +59,72 @@
  </script>
  <style id="songxanh-custom-theme-fallback">
   :root {
-    --sx-paper: #F4F1EA;
-    --sx-surface: #FAF8F3;
-    --sx-ink: #171614;
-    --sx-muted: #5E5A52;
-    --sx-hairline: #D6D1C4;
-    --sx-forest: #1B4D32;
-    --sx-forest-hover: #143B26;
-    --sx-crimson: #8C2626;
-    --sx-card-bg: #FAF8F3;
-    --sx-card-ink: #171614;
-    --sx-card-muted: #4A463F;
-    --sx-card-border: #D6D1C4;
+    --sx-paper: #F2EFE8;
+    --sx-surface: #FCFBF7;
+    --sx-ink: #161513;
+    --sx-muted: #58544C;
+    --sx-hairline: #D4CFC2;
+    --sx-forest: #1A5235;
+    --sx-forest-hover: #123B26;
+    --sx-crimson: #8F2828;
+    --sx-card-bg: #FCFBF7;
+    --sx-card-ink: #161513;
+    --sx-card-muted: #4A463E;
+    --sx-card-border: #D4CFC2;
   }
   html.dark {
-    --sx-paper: #131311;
-    --sx-surface: #1C1B18;
-    --sx-ink: #ECE9E0;
-    --sx-muted: #9C978B;
-    --sx-hairline: #2E2D28;
-    --sx-forest: #62B082;
-    --sx-forest-hover: #4E9A6E;
-    --sx-crimson: #D46A6A;
-    --sx-card-bg: #1C1B18;
-    --sx-card-ink: #ECE9E0;
-    --sx-card-muted: #A8A296;
-    --sx-card-border: #2E2D28;
+    --sx-paper: #121210;
+    --sx-surface: #1B1A17;
+    --sx-ink: #EFECE4;
+    --sx-muted: #9E988C;
+    --sx-hairline: #2E2D27;
+    --sx-forest: #67B889;
+    --sx-forest-hover: #529E72;
+    --sx-crimson: #DC7272;
+    --sx-card-bg: #1B1A17;
+    --sx-card-ink: #EFECE4;
+    --sx-card-muted: #A9A397;
+    --sx-card-border: #2E2D27;
   }
 
-  /* Ensure modals always have solid high-contrast surfaces & readable text */
+  body {
+    background-color: var(--sx-paper);
+    color: var(--sx-ink);
+  }
+
+  /* Visual polish on cards so the page feels like an illustrated school magazine, not plain text */
+  #editorialFeedGrid > article {
+    background-color: var(--sx-surface);
+    border: 1px solid var(--sx-hairline);
+    border-radius: 6px;
+    padding: 16px;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  #editorialFeedGrid > article:hover {
+    transform: translateY(-2px);
+    border-color: var(--sx-forest);
+    box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.28);
+  }
+
+  .sx-cat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background-color: rgba(26, 82, 53, 0.1);
+    color: var(--sx-forest);
+  }
+  html.dark .sx-cat-pill {
+    background-color: rgba(103, 184, 137, 0.14);
+  }
+
+  /* Modals high-contrast & clean */
   [id$="Modal"].fixed.inset-0 {
     background-color: rgba(10, 10, 9, 0.82);
   }
@@ -95,6 +132,7 @@
     background-color: var(--sx-card-bg) !important;
     color: var(--sx-card-ink) !important;
     border-color: var(--sx-card-border) !important;
+    border-radius: 8px !important;
   }
   [id$="Modal"] h1,
   [id$="Modal"] h2,
@@ -119,6 +157,7 @@
     background-color: var(--sx-paper) !important;
     color: var(--sx-card-ink) !important;
     border-color: var(--sx-card-border) !important;
+    border-radius: 6px !important;
   }
   [id$="Modal"] input::placeholder,
   [id$="Modal"] textarea::placeholder {
@@ -174,10 +213,14 @@
  </div>
 
  <div class="flex flex-wrap items-center gap-3 shrink-0">
- <button id="btnPrimarySubmit" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 bg-forest hover:bg-forest-hover dark:bg-forest-dark dark:text-paper-dark text-paper font-mono text-[11px] uppercase tracking-wider rounded-[2px] transition-colors">
- <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
- <span id="primarySubmitLabel">Gửi bài cộng tác</span>
- </button>
+ <button id="btnStudentWriteArticle" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 border border-ink dark:border-ink-dark bg-surface dark:bg-surface-dark hover:bg-ink hover:text-paper dark:hover:bg-ink-dark dark:hover:text-paper-dark text-ink dark:text-ink-dark font-mono text-[11px] uppercase tracking-wider rounded-[4px] transition-colors">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span>Học sinh viết bài</span>
+        </button>
+        <button id="btnPrimarySubmit" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 bg-forest hover:bg-forest-hover dark:bg-forest-dark dark:text-paper-dark text-paper font-mono text-[11px] uppercase tracking-wider rounded-[4px] transition-colors">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+          <span id="primarySubmitLabel">Gửi bài cộng tác</span>
+        </button>
  </div>
  </div>
  </header>
@@ -221,12 +264,16 @@
  <!-- ==================== 4. STICKY FILTER & SEARCH STRIP ==================== -->
  <nav class="sticky top-0 z-30 bg-paper/95 dark:bg-paper-dark/95 backdrop-blur-sm border-b border-hairline dark:border-hairline-dark">
  <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
- <div id="filterTabs" class="flex items-center gap-5 sm:gap-7 overflow-x-auto py-3">
+ <div id="filterTabs" class="flex items-center gap-5 sm:gap-6 overflow-x-auto py-3">
  <button type="button" data-filter="all" class="filter-tab whitespace-nowrap text-xs font-mono uppercase tracking-wider pb-1 border-b-2 border-ink dark:border-ink-dark text-ink dark:text-ink-dark font-semibold transition-colors">Tất cả</button>
  <button type="button" data-filter="english-clip" class="filter-tab whitespace-nowrap text-xs font-mono uppercase tracking-wider pb-1 border-b-2 border-transparent text-muted dark:text-muted-dark hover:text-ink dark:hover:text-ink-dark transition-colors">Clip Tiếng Anh</button>
  <button type="button" data-filter="plastic" class="filter-tab whitespace-nowrap text-xs font-mono uppercase tracking-wider pb-1 border-b-2 border-transparent text-muted dark:text-muted-dark hover:text-ink dark:hover:text-ink-dark transition-colors">Giảm Nhựa</button>
  <button type="button" data-filter="energy" class="filter-tab whitespace-nowrap text-xs font-mono uppercase tracking-wider pb-1 border-b-2 border-transparent text-muted dark:text-muted-dark hover:text-ink dark:hover:text-ink-dark transition-colors">Năng Lượng</button>
+ <button type="button" data-filter="water" class="filter-tab whitespace-nowrap text-xs font-mono uppercase tracking-wider pb-1 border-b-2 border-transparent text-muted dark:text-muted-dark hover:text-ink dark:hover:text-ink-dark transition-colors">Tiết Kiệm Nước</button>
+ <button type="button" data-filter="green-food" class="filter-tab whitespace-nowrap text-xs font-mono uppercase tracking-wider pb-1 border-b-2 border-transparent text-muted dark:text-muted-dark hover:text-ink dark:hover:text-ink-dark transition-colors">Ăn Xanh &amp; Thực Phẩm</button>
+ <button type="button" data-filter="recycle" class="filter-tab whitespace-nowrap text-xs font-mono uppercase tracking-wider pb-1 border-b-2 border-transparent text-muted dark:text-muted-dark hover:text-ink dark:hover:text-ink-dark transition-colors">Tái Chế &amp; Sáng Tạo</button>
  <button type="button" data-filter="campus" class="filter-tab whitespace-nowrap text-xs font-mono uppercase tracking-wider pb-1 border-b-2 border-transparent text-muted dark:text-muted-dark hover:text-ink dark:hover:text-ink-dark transition-colors">Góc Học Đường</button>
+ <button type="button" data-filter="biodiversity" class="filter-tab whitespace-nowrap text-xs font-mono uppercase tracking-wider pb-1 border-b-2 border-transparent text-muted dark:text-muted-dark hover:text-ink dark:hover:text-ink-dark transition-colors">Thiên Nhiên &amp; Cây Xanh</button>
  </div>
 
  <div class="flex items-center gap-2 py-2 sm:py-0 border-t sm:border-t-0 border-hairline dark:border-hairline-dark sm:w-64">
@@ -390,7 +437,11 @@
  <select id="formCategory" class="w-full px-3 py-2 bg-surface dark:bg-surface-dark border border-hairline dark:border-hairline-dark rounded-[2px] text-sm text-ink dark:text-ink-dark focus:outline-none focus:border-forest dark:focus:border-forest-dark">
  <option value="plastic">Giảm Nhựa</option>
  <option value="energy">Năng Lượng</option>
+ <option value="water">Tiết Kiệm Nước</option>
+ <option value="green-food">Ăn Xanh &amp; Thực Phẩm</option>
+ <option value="recycle">Tái Chế &amp; Sáng Tạo</option>
  <option value="campus">Góc Học Đường</option>
+ <option value="biodiversity">Thiên Nhiên &amp; Cây Xanh</option>
  </select>
  </div>
  </div>
@@ -693,7 +744,11 @@ function doPost(e) {
  'english-clip': 'CLIP TIẾNG ANH',
  'plastic': 'GIẢM NHỰA',
  'energy': 'NĂNG LƯỢNG',
+ 'water': 'TIẾT KIỆM NƯỚC',
+ 'green-food': 'ĂN XANH & THỰC PHẨM',
+ 'recycle': 'TÁI CHẾ & SÁNG TẠO',
  'campus': 'GÓC HỌC ĐƯỜNG',
+ 'biodiversity': 'THIÊN NHIÊN & CÂY XANH',
  };
 
  const FALLBACK_BG = 'linear-gradient(135deg, #213026 0%, #131311 100%)';
@@ -1307,7 +1362,7 @@ function doPost(e) {
  </div>
 
  <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-muted dark:text-muted-dark">
- <span class="text-forest dark:text-forest-dark font-semibold">
+ <span class="sx-cat-pill">
  ${isClip ? 'CLIP TIẾNG ANH' : (CATEGORY_LABELS[post.category] || 'BÀI VIẾT')}
  </span>
  <span>${esc(post.date)}</span>
@@ -1322,7 +1377,7 @@ function doPost(e) {
  </p>
  </div>
 
- <div class="pt-4 mt-4 space-y-3">
+ <div class="pt-4 mt-4 border-t border-hairline/70 dark:border-hairline-dark/70 space-y-3">
  <div class="flex items-center justify-between font-mono text-[11px] text-muted dark:text-muted-dark">
  <span class="truncate pr-2">
  ${esc(post.author)} · ${esc(post.className)}
@@ -2095,7 +2150,9 @@ function doPost(e) {
  });
 
  // Submit Modal Open/Close
- document.getElementById('btnPrimarySubmit').addEventListener('click', () => openSubmitModal('english-clip'));
+ const studentWriteBtn = document.getElementById('btnStudentWriteArticle');
+      if (studentWriteBtn) studentWriteBtn.addEventListener('click', () => openSubmitModal('article'));
+      document.getElementById('btnPrimarySubmit').addEventListener('click', () => openSubmitModal('english-clip'));
  document.getElementById('btnAdminPublish').addEventListener('click', () => openSubmitModal('english-clip'));
  document.getElementById('btnSubmitClipShortcut').addEventListener('click', () => openSubmitModal('english-clip'));
  document.getElementById('btnCloseSubmit').addEventListener('click', closeSubmitModal);
@@ -2540,8 +2597,16 @@ function doPost(e) {
  </script>
 </body>
 </html>
-��t��p
-!1SNctq1k1kE-QG2npFti5nIKQcF2pg3OF 
-"DEgwIpuSP2QYQuKTV+AEaITFTTmN0cTFrMWtFLVFHMm5wRnRpNW5JS1FjRjJwZzNPRiAB�"4
+� � t�� p
+!1SNctq1k1kE-QG2npFti5nIKQcF2pg3OF 
+"DEgwIpuSP2QYQuKTV+AEaITFTTmN0cTFrMWtFLVFHMm5wRnRpNW5JS1FjRjJwZzNPRiAB� "4
 2".
-!1SNctq1k1kE-QG2npFti5nIKQcF2pg3OF	text/html0
+!1SNctq1k1kE-QG2npFti5nIKQcF2pg3OF text/html0� � t�� p
+!1v_OuBszBL3EpG1iEVQYp-W6ZKo1VJL9F 
+"DEgwIouiP2QYQoJmqwwEaITF2X091QnN6QkwzRXBHMWlFVlFZcC1XNlpLbzFWSkw5RiAB� "4
+2".
+!1v_OuBszBL3EpG1iEVQYp-W6ZKo1VJL9F text/html0��t��p
+!1Gqrh6foDJIqvcmaKAh-WtgNk1twES5sO 
+"DEgwI2+qP2QYQqJuQtAEaITFHcXJoNmZvREpJcXZjbWFLQWgtV3RnTmsxdHdFUzVzTyAB�"4
+2".
+!1Gqrh6foDJIqvcmaKAh-WtgNk1twES5sO	text/html0
